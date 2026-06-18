@@ -6,7 +6,7 @@ from datetime import date
 from movie_fetcher import fetch_movie_info
 from website_generator import generate_website
 import matplotlib.pyplot as plt
-import movie_storage_sql as storage
+from storage import movie_storage_sql as storage
 
 FIRST_MOVIE_YEAR = 1888
 

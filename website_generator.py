@@ -16,12 +16,12 @@ def generate_website(movies):
         movies_html_string += '</div>\n'
         movies_html_string += '</li>\n'
 
-    with open('index_template.html', 'r') as handle:
+    with open('templates/index_template.html', 'r') as handle:
         movies_html = handle.read()
 
     movies_html = movies_html.replace(TITLE_PLACEHOLDER, 'My favourite movies')
     movies_html = movies_html.replace(MOVIES_PLACEHOLDER, movies_html_string)
 
-    with open('index.html', 'w') as handle:
+    with open('templates/index.html', 'w') as handle:
         handle.write(movies_html)
         print('Website was generated successfully.')
