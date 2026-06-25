@@ -12,9 +12,8 @@ REQUEST_URL = "https://www.omdbapi.com/"
 
 def fetch_movie_info(name):
     """Fetch movie info from omdbapi.com"""
-    url = f"{REQUEST_URL}?apikey={API_KEY}&t={name}"
     try:
-        response = requests.get(url)
+        response = requests.get(REQUEST_URL, params={"apikey": API_KEY, "t": name}, timeout=10)
     except requests.exceptions.RequestException as e: # any connection error
         print(e)
         return {}

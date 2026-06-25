@@ -30,6 +30,9 @@ def list_movies():
 
 def add_movie(title, year, rating, poster_image_url):
     """Add a new movie to the database."""
+    if title in list_movies():
+        print(f"Movie '{title}' already exists.")
+        return
     with engine.connect() as connection:
         try:
             connection.execute(text("INSERT INTO movies (title, year, rating, poster_image_url) VALUES (:title, :year, :rating, :poster_image_url)"),
@@ -43,9 +46,12 @@ def delete_movie(title):
     """Delete a movie from the database."""
     with engine.connect() as connection:
         try:
-            connection.execute(text("DELETE FROM movies WHERE title = :title"), {"title": title})
+            result = connection.execute(text("DELETE FROM movies WHERE title = :title"), {"title": title})
             connection.commit()
-            print(f"Movie '{title}' deleted successfully.")
+            if result.rowcount == 0:
+                print(f"Movie '{title}' does not exist.")
+            else:
+                print(f"Movie '{title}' deleted successfully.")
         except Exception as e:
             print(f"Error: {e}")
 
@@ -53,9 +59,12 @@ def update_movie(title, rating):
     """Update a movie's rating in the database."""
     with engine.connect() as connection:
         try:
-            connection.execute(text("UPDATE movies SET rating = :rating WHERE title = :title"),
+            result = connection.execute(text("UPDATE movies SET rating = :rating WHERE title = :title"),
                                {"title": title, "rating": rating})
             connection.commit()
-            print(f"Movie '{title}' updated successfully.")
+            if result.rowcount == 0:
+                print(f"Movie '{title}' does not exist.")
+            else:
+                print(f"Movie '{title}' updated successfully.")
         except Exception as e:
             print(f"Error: {e}")
